@@ -1,6 +1,14 @@
-import { Bell, Search, RefreshCw } from 'lucide-react';
+import { Bell, Search, RefreshCw, User, Settings, LogOut } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 
 interface HeaderProps {
@@ -10,9 +18,10 @@ interface HeaderProps {
   onRefresh?: () => void;
   isRefreshing?: boolean;
   onNotificationsClick?: () => void;
+  onNavigate?: (view: string) => void;
 }
 
-export function Header({ title, subtitle, alertCount, onRefresh, isRefreshing, onNotificationsClick }: HeaderProps) {
+export function Header({ title, subtitle, alertCount, onRefresh, isRefreshing, onNotificationsClick, onNavigate }: HeaderProps) {
   return (
     <header className="flex h-16 items-center justify-between border-b border-border bg-card/50 px-6">
       <div>
@@ -58,10 +67,36 @@ export function Header({ title, subtitle, alertCount, onRefresh, isRefreshing, o
           )}
         </Button>
 
-        {/* User Avatar */}
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/20 text-primary">
-          <span className="text-sm font-medium">MG</span>
-        </div>
+        {/* User Avatar Dropdown */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="relative h-9 w-9 rounded-full bg-primary/20 p-0 hover:bg-primary/30">
+              <span className="text-sm font-medium text-primary">MG</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56 bg-popover" align="end" forceMount>
+            <DropdownMenuLabel className="font-normal">
+              <div className="flex flex-col space-y-1">
+                <p className="text-sm font-medium leading-none">Manager</p>
+                <p className="text-xs leading-none text-muted-foreground">manager@omnimarket.com</p>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => onNavigate?.('users')}>
+              <User className="mr-2 h-4 w-4" />
+              <span>Profile</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onNavigate?.('settings')}>
+              <Settings className="mr-2 h-4 w-4" />
+              <span>Settings</span>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className="text-destructive focus:text-destructive">
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Log out</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );

@@ -3,7 +3,7 @@ import { Search, Filter, Download, Plus } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { inventoryService } from '@/services/inventoryService';
+import { supabaseInventoryService } from '@/services/supabaseInventoryService';
 import { InventoryItem, Location } from '@/types';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
@@ -17,12 +17,16 @@ export function InventoryView() {
 
   useEffect(() => {
     const loadData = async () => {
-      const [inventoryData, locationsData] = await Promise.all([
-        inventoryService.getAll(),
-        Promise.resolve(inventoryService.getLocations()),
-      ]);
-      setInventory(inventoryData);
-      setLocations(locationsData);
+      try {
+        const [inventoryData, locationsData] = await Promise.all([
+          supabaseInventoryService.getAll(),
+          supabaseInventoryService.getLocations(),
+        ]);
+        setInventory(inventoryData);
+        setLocations(locationsData);
+      } catch (error) {
+        console.error('Error loading inventory data:', error);
+      }
     };
     loadData();
   }, []);

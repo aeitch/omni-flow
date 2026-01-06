@@ -5,9 +5,9 @@ import { AlertPanel } from '@/components/dashboard/AlertPanel';
 import { RecentOrders } from '@/components/dashboard/RecentOrders';
 import { InventoryOverview } from '@/components/dashboard/InventoryOverview';
 import { Button } from '@/components/ui/button';
-import { orderService } from '@/services/orderService';
-import { inventoryService } from '@/services/inventoryService';
-import { alertService } from '@/services/alertService';
+import { supabaseOrderService } from '@/services/supabaseOrderService';
+import { supabaseInventoryService } from '@/services/supabaseInventoryService';
+import { supabaseAlertService } from '@/services/supabaseAlertService';
 import { Order, InventoryItem, Alert } from '@/types';
 
 interface DashboardViewProps {
@@ -27,34 +27,38 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
 
   useEffect(() => {
     const loadData = async () => {
-      const [ordersData, inventoryData, alertsData] = await Promise.all([
-        orderService.getAll(),
-        inventoryService.getAll(),
-        alertService.getUnread(),
-      ]);
+      try {
+        const [ordersData, inventoryData, alertsData, orderStats] = await Promise.all([
+          supabaseOrderService.getAll(),
+          supabaseInventoryService.getAll(),
+          supabaseAlertService.getUnread(),
+          supabaseOrderService.getOrderStats(),
+        ]);
 
-      setOrders(ordersData);
-      setInventory(inventoryData);
-      setAlerts(alertsData);
+        setOrders(ordersData);
+        setInventory(inventoryData);
+        setAlerts(alertsData);
 
-      const orderStats = orderService.getOrderStats();
-      const lowStockItems = inventoryData.filter(
-        (item) => item.quantity < item.min_threshold
-      );
+        const lowStockItems = inventoryData.filter(
+          (item) => item.quantity < item.min_threshold
+        );
 
-      setStats({
-        totalRevenue: orderStats.totalRevenue,
-        totalOrders: orderStats.total,
-        pendingOrders: orderStats.pending,
-        lowStockItems: lowStockItems.length,
-      });
+        setStats({
+          totalRevenue: orderStats.totalRevenue,
+          totalOrders: orderStats.total,
+          pendingOrders: orderStats.pending,
+          lowStockItems: lowStockItems.length,
+        });
+      } catch (error) {
+        console.error('Error loading dashboard data:', error);
+      }
     };
 
     loadData();
   }, []);
 
   const handleDismissAlert = async (alertId: string) => {
-    await alertService.markAsRead(alertId);
+    await supabaseAlertService.markAsRead(alertId);
     setAlerts(alerts.filter((a) => a.id !== alertId));
   };
 

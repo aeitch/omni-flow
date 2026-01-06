@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { orderService } from '@/services/orderService';
+import { supabaseOrderService } from '@/services/supabaseOrderService';
 import { Order, OrderStatus } from '@/types';
 import { cn } from '@/lib/utils';
 import { format, formatDistanceToNow } from 'date-fns';
@@ -36,11 +36,20 @@ export function OrdersView() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
+  const [stats, setStats] = useState({ total: 0, totalRevenue: 0, pending: 0, processing: 0, shipped: 0, delivered: 0, cancelled: 0 });
 
   useEffect(() => {
     const loadData = async () => {
-      const ordersData = await orderService.getAll();
-      setOrders(ordersData);
+      try {
+        const [ordersData, statsData] = await Promise.all([
+          supabaseOrderService.getAll(),
+          supabaseOrderService.getOrderStats(),
+        ]);
+        setOrders(ordersData);
+        setStats(statsData);
+      } catch (error) {
+        console.error('Error loading orders data:', error);
+      }
     };
     loadData();
   }, []);
@@ -55,14 +64,18 @@ export function OrdersView() {
   });
 
   const handleStatusChange = async (orderId: string, newStatus: OrderStatus) => {
-    const updatedOrder = await orderService.updateStatus(orderId, newStatus);
-    if (updatedOrder) {
-      setOrders(orders.map((o) => (o.id === orderId ? updatedOrder : o)));
-      toast.success(`Order status updated to ${statusConfig[newStatus].label}`);
+    try {
+      const updatedOrder = await supabaseOrderService.updateStatus(orderId, newStatus);
+      if (updatedOrder) {
+        setOrders(orders.map((o) => (o.id === orderId ? updatedOrder : o)));
+        const newStats = await supabaseOrderService.getOrderStats();
+        setStats(newStats);
+        toast.success(`Order status updated to ${statusConfig[newStatus].label}`);
+      }
+    } catch (error) {
+      toast.error('Failed to update order status');
     }
   };
-
-  const stats = orderService.getOrderStats();
 
   return (
     <div className="space-y-6 p-6">

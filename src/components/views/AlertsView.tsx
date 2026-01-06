@@ -3,7 +3,7 @@ import { Bell, CheckCheck, Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertPanel } from '@/components/dashboard/AlertPanel';
-import { alertService } from '@/services/alertService';
+import { supabaseAlertService } from '@/services/supabaseAlertService';
 import { Alert } from '@/types';
 import { toast } from 'sonner';
 
@@ -14,8 +14,12 @@ export function AlertsView() {
 
   useEffect(() => {
     const loadData = async () => {
-      const alertsData = await alertService.getAll();
-      setAlerts(alertsData);
+      try {
+        const alertsData = await supabaseAlertService.getAll();
+        setAlerts(alertsData);
+      } catch (error) {
+        console.error('Error loading alerts:', error);
+      }
     };
     loadData();
   }, []);
@@ -27,15 +31,23 @@ export function AlertsView() {
   });
 
   const handleDismiss = async (alertId: string) => {
-    await alertService.markAsRead(alertId);
-    setAlerts(alerts.map((a) => (a.id === alertId ? { ...a, read: true } : a)));
-    toast.success('Alert dismissed');
+    try {
+      await supabaseAlertService.markAsRead(alertId);
+      setAlerts(alerts.map((a) => (a.id === alertId ? { ...a, read: true } : a)));
+      toast.success('Alert dismissed');
+    } catch (error) {
+      toast.error('Failed to dismiss alert');
+    }
   };
 
   const handleMarkAllRead = async () => {
-    await alertService.markAllAsRead();
-    setAlerts(alerts.map((a) => ({ ...a, read: true })));
-    toast.success('All alerts marked as read');
+    try {
+      await supabaseAlertService.markAllAsRead();
+      setAlerts(alerts.map((a) => ({ ...a, read: true })));
+      toast.success('All alerts marked as read');
+    } catch (error) {
+      toast.error('Failed to mark all as read');
+    }
   };
 
   const unreadCount = alerts.filter((a) => !a.read).length;

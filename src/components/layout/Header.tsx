@@ -9,9 +9,10 @@ interface HeaderProps {
   alertCount: number;
   onRefresh?: () => void;
   isRefreshing?: boolean;
+  onNotificationsClick?: () => void;
 }
 
-export function Header({ title, subtitle, alertCount, onRefresh, isRefreshing }: HeaderProps) {
+export function Header({ title, subtitle, alertCount, onRefresh, isRefreshing, onNotificationsClick }: HeaderProps) {
   return (
     <header className="flex h-16 items-center justify-between border-b border-border bg-card/50 px-6">
       <div>
@@ -47,6 +48,7 @@ export function Header({ title, subtitle, alertCount, onRefresh, isRefreshing }:
           variant="ghost"
           size="icon"
           className="relative text-muted-foreground hover:text-foreground"
+          onClick={onNotificationsClick}
         >
           <Bell className="h-5 w-5" />
           {alertCount > 0 && (

@@ -103,6 +103,7 @@ function Index() {
           alertCount={alertCount}
           onRefresh={handleRefresh}
           isRefreshing={isRefreshing}
+          onNotificationsClick={() => setActiveView('alerts')}
         />
         <main className="flex-1 overflow-y-auto">
           {renderView()}

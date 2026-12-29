@@ -1,110 +1,50 @@
-# Omni Market Retail
+# Omni Market — Retail Operations Dashboard
 
-A modern, role-based retail management dashboard for inventory tracking, order management, and real-time alerts across multiple locations.
+**Repository type:** Frontend demonstration  
+**Maintained by:** [AEITCH](https://www.aeitch.com)
 
 ## Overview
 
-Omni Market Retail is a comprehensive retail operations platform designed to streamline inventory management, order processing, and operational alerts for multi-location retail businesses. The system implements role-based access control (RBAC) ensuring staff members only access data relevant to their assigned location, while managers and admins have full visibility across all locations.
+A multi-location retail dashboard concept for inventory, orders and alerts.
 
-## Features
+## Scope of this repository
 
-- **Dashboard Analytics** - Real-time metrics including revenue, orders, pending orders, and low stock alerts
-- **Inventory Management** - Track stock levels across multiple locations with threshold-based alerts
-- **Order Processing** - Manage orders through their lifecycle (pending → processing → shipped → delivered)
-- **Alert System** - Automated notifications for low stock, delayed orders, and system events
-- **Role-Based Access Control** - Three-tier permission system (Admin, Manager, Staff)
-- **Multi-Location Support** - Warehouses, stores, and distribution centers
+This repository contains a frontend demonstration only. It was prepared to present the product concept, user experience and core workflows, and it runs entirely on sample data.
 
-## Tech Stack
+The production system, including its backend services, integrations, infrastructure and client data, was delivered under a non-disclosure agreement (NDA). For that reason it is not published here, and any names, figures or results shown in the interface are illustrative.
 
-- **Frontend**: React 18, TypeScript, Vite
-- **Styling**: Tailwind CSS, shadcn/ui components
-- **State Management**: TanStack React Query
-- **Backend**: Supabase (PostgreSQL, Auth, Row Level Security)
-- **Charts**: Recharts
-- **Routing**: React Router DOM
+## Demonstrated capabilities
 
-## Prerequisites
+- Dashboard with sales, order and stock widgets
+- Inventory by location with low-stock alerts
+- Order lifecycle view (pending to delivered)
+- Admin, manager and staff roles
 
-- Node.js 18+ 
-- npm or bun
+## Demo technology stack
 
-## Local Development
+The technologies below apply to this demonstration only. The production system was built on a separate, client-specific architecture and technology stack, which is covered by the NDA and is not represented by this repository.
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd omni-market-retail
-   ```
+- React 18 with TypeScript, built with Vite
+- Tailwind CSS and shadcn/ui
+- Supabase (sample database schema), Recharts
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## Running the demo locally
 
-3. **Environment Setup**
-   
-   Create a `.env` file in the root directory:
-   ```env
-   VITE_SUPABASE_URL=your_supabase_project_url
-   VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
-   ```
-
-4. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open your browser**
-   
-   Navigate to `http://localhost:8080`
-
-## Database Schema
-
-The application uses the following core tables:
-
-| Table | Description |
-|-------|-------------|
-| `profiles` | User profiles linked to authentication |
-| `user_roles` | Role assignments (admin, manager, staff) |
-| `locations` | Warehouses, stores, distribution centers |
-| `products` | Product catalog with SKU, pricing, categories |
-| `inventory` | Stock levels per product per location |
-| `orders` | Customer orders with status tracking |
-| `order_items` | Line items for each order |
-| `alerts` | System notifications and warnings |
-
-## Role Permissions
-
-| Role | Inventory | Orders | Alerts | Scope |
-|------|-----------|--------|--------|-------|
-| Admin | Full CRUD | Full CRUD | Full CRUD | All locations |
-| Manager | Full CRUD | Full CRUD | Full CRUD | All locations |
-| Staff | Read only | Read/Update own | Read/Update own | Assigned location only |
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── dashboard/      # Dashboard widgets (stats, charts, alerts)
-│   ├── layout/         # Header, Sidebar components
-│   ├── ui/             # shadcn/ui components
-│   └── views/          # Main view components
-├── services/           # API service layers
-├── types/              # TypeScript type definitions
-├── hooks/              # Custom React hooks
-└── pages/              # Route pages
-```
-
-## Build for Production
+Prerequisites: Node.js 18 or later and npm.
 
 ```bash
-npm run build
+npm install
+npm run dev
 ```
 
-The build output will be in the `dist/` directory, ready for deployment to any static hosting service.
+The demo is then available at http://localhost:5173.
 
-## License
+## Confidentiality
 
-MIT
+No client source code, credentials, personal data or proprietary business logic is included in this repository. Questions about the full engagement can be directed to AEITCH and will be answered within the limits of the applicable NDA.
+
+## About AEITCH
+
+AEITCH is a DevOps, cloud and software engineering company that designs, builds and operates software for startups and enterprises. Alongside client work, the team builds and runs its own products, including [ParkKaro](https://parkkaro.pk).
+
+To discuss a similar project, visit [www.aeitch.com](https://www.aeitch.com).
